@@ -6,5 +6,6 @@ Simulation runs:
 
 11/13/2026 - run in current state
 
-
+12/1/2026 - thicker_steel_both_sides: thickness of the steel was increased to 1mm on both sides
+thicker_steel_backing: thickness of steel backing was increased to 1mm (filter was left at 50um)
 

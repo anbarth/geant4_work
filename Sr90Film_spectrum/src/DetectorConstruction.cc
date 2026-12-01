@@ -177,11 +177,11 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
         G4Colour colour;
     };
     const std::vector<Layer> stack = {
-        {"SteelBottom",  steel,    fSteelThickness,  fHousingRadius, G4Colour(0.45, 0.45, 0.5, 0.6)},
+        {"SteelBottom",  steel,    fSteelThicknessFilterSide,  fHousingRadius, G4Colour(0.45, 0.45, 0.5, 0.6)},
         {"SilverBottom", silver,   fSilverThickness, fHousingRadius, G4Colour(0.85, 0.85, 0.9, 0.6)},
         {"Source",       strontium, fSourceThickness, fSourceRadius,  G4Colour(1.0, 0.8, 0.0, 1.0)},
         {"SilverTop",    silver,   fSilverThickness, fHousingRadius, G4Colour(0.85, 0.85, 0.9, 0.6)},
-        {"SteelTop",     steel,    fSteelThickness,  fHousingRadius, G4Colour(0.45, 0.45, 0.5, 0.6)}};
+        {"SteelTop",     steel,    fSteelThicknessBackingSide,  fHousingRadius, G4Colour(0.45, 0.45, 0.5, 0.6)}};
     const std::size_t kSourceIndex = 2;
 
     G4double stackHeight = 0.;
