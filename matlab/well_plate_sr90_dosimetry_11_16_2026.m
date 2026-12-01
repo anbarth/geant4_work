@@ -15,15 +15,18 @@ S_water_spectrum = read_stopping_powers("water_stopping_power.txt",e_mid,counts)
 S_water = sum(counts .* S_water_spectrum) / Ctot;   % MeV cm2/g
 S_ebtxd_spectrum = read_stopping_powers("ebt-xd_active_layer_stopping_power.txt",e_mid,counts);
 S_ebtxd = sum(counts .* S_ebtxd_spectrum) / Ctot;   % MeV cm2/g
+yyaxis right; ax1=gca; ax1.YScale='log'; ylabel('Stopping power (MeV cm^2/g)')
+plot(e_mid,S_water_spectrum,'-');
+plot(e_mid,S_ebtxd_spectrum,':');
 
 disp(['Open configuration - S_water: ' num2str(S_water) ' MeV cm2/g'])
 disp(['Open configuration - S_film: ' num2str(S_ebtxd) ' MeV cm2/g'])
 disp(['S_film/S_water: ' num2str(S_ebtxd/S_water)]);
 
 %% Film-water correction factor -- well configuration
-spectrum_plate_1 = readmatrix("Sr90Plate_spectrum\results\2026.11.13\moving_source_pos0\spectrum.csv");
-spectrum_plate_2 = readmatrix("Sr90Plate_spectrum\results\2026.11.13\moving_source_pos1\spectrum.csv");
-spectrum_plate_3 = readmatrix("Sr90Plate_spectrum\results\2026.11.13\moving_source_pos2\spectrum.csv");
+spectrum_plate_1 = readmatrix("Sr90Plate_spectrum\results\2026.11.13\moving_source_pos1\spectrum.csv");
+spectrum_plate_2 = readmatrix("Sr90Plate_spectrum\results\2026.11.13\moving_source_pos2\spectrum.csv");
+spectrum_plate_3 = readmatrix("Sr90Plate_spectrum\results\2026.11.13\moving_source_pos3\spectrum.csv");
 
 % plot the spectra -- they are essentially identical
 % some very small differences at lowest energies
@@ -48,6 +51,9 @@ S_water_spectrum = read_stopping_powers("water_stopping_power.txt",e_mid,counts)
 S_water = sum(counts .* S_water_spectrum) / Ctot;   % MeV cm2/g
 S_ebtxd_spectrum = read_stopping_powers("ebt-xd_active_layer_stopping_power.txt",e_mid,counts);
 S_ebtxd = sum(counts .* S_ebtxd_spectrum) / Ctot;   % MeV cm2/g
+yyaxis right; ax1=gca; ax1.YScale='log'; ylabel('Stopping power (MeV cm^2/g)')
+plot(e_mid,S_water_spectrum,'-');
+plot(e_mid,S_ebtxd_spectrum,':');
 
 disp(['Well configuration - S_water: ' num2str(S_water) ' MeV cm2/g'])
 disp(['Well configuration - S_film: ' num2str(S_ebtxd) ' MeV cm2/g'])
@@ -55,9 +61,9 @@ disp(['S_film/S_water: ' num2str(S_ebtxd/S_water)]);
 
 %% Well geometry correction factor
 % t_mm,x_mm,y_mm,well,dose_Gy_per_h,uncertainty_Gy_per_h
-spectrum_profile_1 = readmatrix("Sr90Plate_spectrum\results\2026.11.13\moving_source_pos0\line_x6.45_y6.45_0deg.csv");
-spectrum_profile_2 = readmatrix("Sr90Plate_spectrum\results\2026.11.13\moving_source_pos1\line_x0_y6.45_0deg.csv");
-spectrum_profile_3 = readmatrix("Sr90Plate_spectrum\results\2026.11.13\moving_source_pos2\line_x0_y0_45deg.csv");
+spectrum_profile_1 = readmatrix("Sr90Plate_spectrum\results\2026.11.13\moving_source_pos1\line_x6.45_y6.45_0deg.csv");
+spectrum_profile_2 = readmatrix("Sr90Plate_spectrum\results\2026.11.13\moving_source_pos2\line_x0_y6.45_0deg.csv");
+spectrum_profile_3 = readmatrix("Sr90Plate_spectrum\results\2026.11.13\moving_source_pos3\line_x0_y0_45deg.csv");
 % r_mm,dose_Gy_per_h,uncertainty_Gy_per_h,n_voxels
 water_profile = readmatrix("Sr90Water\results\11.13.2026\radial_profile.csv");
 
